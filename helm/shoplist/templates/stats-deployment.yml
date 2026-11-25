@@ -24,7 +24,14 @@ spec:
               valueFrom:
                 configMapKeyRef:
                   name: app-config
-                  key: BACKEND_URL       # backend Service name, with http:// and port
+                  key: BACKEND_URL  
+          resources:
+            requests:
+              cpu: {{ .Values.stats.resources.requests.cpu | quote }}
+              memory: {{ .Values.stats.resources.requests.memory }}
+            limits:
+              cpu: {{ .Values.stats.resources.limits.cpu | quote }}
+              memory: {{ .Values.stats.resources.limits.memory }}
           ports:
             - containerPort: 3000
           readinessProbe:
