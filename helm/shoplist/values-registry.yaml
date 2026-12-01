@@ -1,0 +1,16 @@
+imagePullPolicy: IfNotPresent
+
+backend:
+  image:
+    repository: ghcr.io/sarim-fs/shoplist-backend
+    tag: latest
+
+stats:
+  image:
+    repository: ghcr.io/sarim-fs/shoplist-stats
+    tag: latest
+
+frontend:
+  image:
+    repository: ghcr.io/sarim-fs/shoplist-frontend
+    tag: latest
